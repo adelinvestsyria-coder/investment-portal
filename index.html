@@ -1,0 +1,975 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>دليل إعداد إضبارة المشاريـع - هيئة الاستثمار السورية (فرع حلب)</title>
+    <style>
+        :root {
+            --primary-dark: #002623;
+            --primary-medium: #054239;
+            --accent-gold: #988561;
+            --bg-light: #edebe0;
+            --text-dark: #002623;
+            --white: #ffffff;
+            --grey-light: #f4f3ed;
+        }
+
+        * {
+            box-sizing: border-box;
+            margin: 0;
+            padding: 0;
+            font-family: system-ui, -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, Oxygen, Ubuntu, Cantarell, sans-serif;
+        }
+
+        body {
+            background-color: var(--bg-light);
+            color: var(--text-dark);
+            line-height: 1.6;
+            direction: rtl;
+            font-size: 1rem;
+            display: flex;
+            flex-direction: column;
+            min-height: 100vh;
+        }
+
+        /* الترويسة الكتابية المستقلة (تم إلغاء شريط الشعار) */
+        .text-header {
+            background-color: var(--primary-dark);
+            border-bottom: 5px solid var(--accent-gold);
+            padding: 25px 15px;
+            text-align: center;
+        }
+
+        .header-titles h1 {
+            font-size: 2.1rem;
+            color: var(--white);
+            margin-bottom: 5px;
+        }
+
+        .header-titles p {
+            font-size: 1.15rem;
+            color: var(--accent-gold);
+            font-weight: bold;
+        }
+
+        .main-container {
+            max-width: 1200px;
+            margin: 20px auto;
+            padding: 0 15px;
+            flex: 1;
+        }
+
+        /* المستوى الأول: التبويبات الرئيسية للقطاعات */
+        .sectors-nav {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 6px;
+            background-color: var(--primary-dark);
+            padding: 10px;
+            border-radius: 10px;
+            box-shadow: 0 4px 8px rgba(0,0,0,0.12);
+            margin-bottom: 15px;
+        }
+
+        .sector-btn {
+            flex: 1 1 calc(12.5% - 6px);
+            min-width: 130px;
+            padding: 10px 6px;
+            background-color: transparent;
+            color: var(--bg-light);
+            border: 1px solid var(--primary-medium);
+            border-radius: 6px;
+            cursor: pointer;
+            font-size: 0.95rem;
+            font-weight: bold;
+            transition: all 0.3s ease;
+            text-align: center;
+        }
+
+        .sector-btn:hover {
+            background-color: var(--primary-medium);
+            border-color: var(--accent-gold);
+        }
+
+        .sector-btn.active {
+            background-color: var(--accent-gold);
+            color: var(--primary-dark);
+            border-color: var(--accent-gold);
+        }
+
+        /* المستوى الثاني: التبويبات الفرعية لمشاريع التطوير العقاري */
+        .sub-sectors-nav {
+            display: flex;
+            gap: 10px;
+            margin-bottom: 15px;
+            background-color: var(--grey-light);
+            padding: 8px;
+            border-radius: 8px;
+            border: 1px solid #dcd8c8;
+        }
+
+        .sub-btn {
+            flex: 1;
+            padding: 10px;
+            background-color: var(--white);
+            color: var(--primary-dark);
+            border: 1px solid #ccc;
+            border-radius: 6px;
+            cursor: pointer;
+            font-size: 1rem;
+            font-weight: bold;
+            text-align: center;
+            transition: all 0.3s ease;
+        }
+
+        .sub-btn:hover {
+            background-color: var(--bg-light);
+        }
+
+        .sub-btn.active {
+            background-color: var(--primary-medium);
+            color: var(--white);
+            border-color: var(--primary-medium);
+        }
+
+        /* المستوى الثالث: التبويبات الخمسة للدراسة */
+        .study-tabs-nav {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 8px;
+            background-color: var(--primary-medium);
+            padding: 8px;
+            border-radius: 8px;
+            margin-bottom: 15px;
+        }
+
+        .study-btn {
+            flex: 1 1 calc(20% - 8px);
+            min-width: 130px;
+            padding: 8px 5px;
+            background-color: transparent;
+            color: var(--white);
+            border: 1px solid rgba(255,255,255,0.2);
+            border-radius: 5px;
+            cursor: pointer;
+            font-size: 0.95rem;
+            font-weight: bold;
+            text-align: center;
+            transition: all 0.3s ease;
+        }
+
+        .study-btn:hover {
+            background-color: var(--primary-dark);
+        }
+
+        .study-btn.active {
+            background-color: var(--accent-gold);
+            color: var(--primary-dark);
+            border-color: var(--accent-gold);
+        }
+
+        /* الحاويات والمحتويات */
+        .content-box {
+            background-color: var(--white);
+            padding: 25px;
+            border-radius: 10px;
+            border-right: 6px solid var(--accent-gold);
+            box-shadow: 0 4px 10px rgba(0,0,0,0.05);
+            min-height: 400px;
+        }
+
+        .wip-message {
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            justify-content: center;
+            padding: 60px 20px;
+            text-align: center;
+            color: var(--primary-medium);
+        }
+
+        .wip-message h3 {
+            font-size: 1.5rem;
+            margin-top: 15px;
+            color: var(--primary-dark);
+        }
+
+        .wip-icon {
+            font-size: 3.5rem;
+        }
+
+        .study-content {
+            display: none;
+        }
+
+        .study-content.active {
+            display: block;
+            animation: fadeIn 0.3s ease-in-out;
+        }
+
+        @keyframes fadeIn {
+            from { opacity: 0; transform: translateY(4px); }
+            to { opacity: 1; transform: translateY(0); }
+        }
+
+        .section-h1 {
+            color: var(--primary-dark);
+            margin: 20px 0 10px 0;
+            font-size: 1.25rem;
+            background-color: var(--bg-light);
+            padding: 8px 12px;
+            border-radius: 6px;
+            border-right: 4px solid var(--primary-medium);
+        }
+
+        .section-h2 {
+            color: var(--primary-medium);
+            margin: 12px 15px 8px 0;
+            font-size: 1.05rem;
+            font-weight: bold;
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            flex-wrap: wrap;
+            gap: 10px;
+        }
+
+        .actions-group {
+            display: inline-flex;
+            gap: 6px;
+            align-items: center;
+            flex-wrap: wrap;
+        }
+
+        .inline-download {
+            display: inline-flex;
+            align-items: center;
+            gap: 5px;
+            background-color: var(--primary-medium);
+            color: var(--white);
+            text-decoration: none;
+            font-size: 0.85rem;
+            padding: 4px 10px;
+            border-radius: 5px;
+            font-weight: normal;
+            transition: background 0.3s ease;
+        }
+
+        .inline-download:hover {
+            background-color: var(--primary-dark);
+            color: var(--accent-gold);
+        }
+
+        .inline-download.view-btn {
+            background-color: var(--accent-gold);
+            color: var(--primary-dark);
+        }
+
+        .inline-download.view-btn:hover {
+            background-color: var(--primary-dark);
+            color: var(--white);
+        }
+
+        ul.level-1 { margin-right: 25px; margin-bottom: 15px; }
+        ul.level-2 { margin-right: 45px; margin-bottom: 10px; }
+
+        ul.no-bullets {
+            list-style-type: none !important;
+            margin-right: 20px;
+            margin-top: 8px;
+            margin-bottom: 10px;
+        }
+        
+        ul.no-bullets li {
+            margin-bottom: 8px;
+            font-weight: normal;
+        }
+
+        li { margin-bottom: 6px; }
+
+        /* شبكة مركز التحميلات */
+        .download-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(320px, 1fr));
+            gap: 15px;
+            margin-top: 20px;
+        }
+
+        .download-card {
+            background-color: var(--bg-light);
+            border: 1px solid #dcd8c8;
+            border-radius: 8px;
+            padding: 15px;
+            display: flex;
+            flex-direction: column;
+            justify-content: space-between;
+        }
+
+        .download-card h4 { 
+            color: var(--primary-dark); 
+            margin-bottom: 6px; 
+            font-size: 1.1rem; 
+        }
+
+        .download-card p {
+            color: var(--primary-medium);
+            font-size: 0.9rem;
+            margin-bottom: 12px;
+        }
+
+        .card-actions {
+            display: flex;
+            gap: 8px;
+            flex-wrap: wrap;
+        }
+
+        .btn-download {
+            flex: 1;
+            display: inline-block;
+            background-color: var(--primary-medium);
+            color: var(--white);
+            text-decoration: none;
+            padding: 8px 12px;
+            border-radius: 5px;
+            text-align: center;
+            font-weight: bold;
+            font-size: 0.9rem;
+            transition: background 0.3s ease;
+        }
+
+        .btn-download:hover {
+            background-color: var(--primary-dark);
+            color: var(--accent-gold);
+        }
+
+        .btn-view {
+            background-color: var(--accent-gold);
+            color: var(--primary-dark);
+        }
+
+        .btn-view:hover {
+            background-color: var(--primary-dark);
+            color: var(--white);
+        }
+
+        .economic-download-banner {
+            background-color: var(--bg-light);
+            border: 2px dashed var(--accent-gold);
+            border-radius: 10px;
+            padding: 20px;
+            margin-top: 30px;
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            flex-wrap: wrap;
+            gap: 15px;
+        }
+
+        .economic-download-info h3 {
+            color: var(--primary-dark);
+            margin-bottom: 5px;
+            font-size: 1.2rem;
+        }
+
+        .economic-download-info p {
+            color: var(--primary-medium);
+            font-size: 0.95rem;
+        }
+
+        /* التذييل Footer */
+        footer {
+            background-color: var(--primary-dark);
+            color: var(--bg-light);
+            text-align: center;
+            padding: 15px;
+            border-top: 3px solid var(--accent-gold);
+            margin-top: 30px;
+            font-size: 0.95rem;
+        }
+
+        footer .version-tag {
+            color: var(--accent-gold);
+            font-weight: bold;
+            direction: ltr;
+            display: inline-block;
+        }
+
+        @media (max-width: 900px) {
+            .sector-btn { flex: 1 1 calc(25% - 6px); }
+            .study-btn { flex: 1 1 100%; }
+        }
+
+        @media (max-width: 600px) {
+            .sector-btn { flex: 1 1 100%; }
+            .sub-sectors-nav { flex-direction: column; }
+            .section-h2 { flex-direction: column; align-items: flex-start; }
+            .header-titles h1 { font-size: 1.5rem; }
+            .economic-download-banner { flex-direction: column; text-align: center; }
+            .download-grid { grid-template-columns: 1fr; }
+        }
+    </style>
+</head>
+<body>
+
+    <!-- الترويسة الكتابية المستقلة -->
+    <header class="text-header">
+        <div class="header-titles">
+            <h1>هيئة الاستثمار السورية - فرع حلب</h1>
+            <p>دليل ومتطلبات إعداد إضبارة المشاريع الاستثمارية</p>
+        </div>
+    </header>
+
+    <div class="main-container">
+        
+        <!-- المستوى الأول: القطاعات الاستثمارية -->
+        <div class="sectors-nav">
+            <button class="sector-btn active" onclick="switchSector('real_estate', this)">🏗️ التطوير العقاري</button>
+            <button class="sector-btn" onclick="switchSector('economic', this)">📊 الاقتصادية</button>
+            <button class="sector-btn" onclick="switchSector('tourism', this)">🏨 السياحية</button>
+            <button class="sector-btn" onclick="switchSector('services', this)">🛠️ الخدمية</button>
+            <button class="sector-btn" onclick="switchSector('agriculture', this)">🌾 الزراعية</button>
+            <button class="sector-btn" onclick="switchSector('health', this)">🏥 الصحية</button>
+            <button class="sector-btn" onclick="switchSector('education', this)">🎓 التعليمية</button>
+            <button class="sector-btn" onclick="switchSector('others', this)">📁 أخرى</button>
+        </div>
+
+        <!-- محتوى قطاع التطوير والاستثمار العقاري -->
+        <div id="sector-real_estate" class="sector-container">
+            
+            <!-- المستوى الثاني: تفريغ مشاريع التطوير العقاري -->
+            <div class="sub-sectors-nav">
+                <button class="sub-btn active" onclick="switchSubSector('private_re', this)">مشاريع التطوير والاستثمار العقاري الخاصة</button>
+                <button class="sub-btn" onclick="switchSubSector('joint_re', this)">مشاريع التطوير والاستثمار العقاري المشتركة</button>
+            </div>
+
+            <!-- محتوى التبويبة الأولى: المشاريع الخاصة -->
+            <div id="sub-private_re" class="sub-sector-container">
+                
+                <!-- المستوى الثالث: التبويبات الخمسة للدراسة -->
+                <div class="study-tabs-nav">
+                    <button class="study-btn active" onclick="openStudyTab('tab1', this)">📜 الإطار التشريعي</button>
+                    <button class="study-btn" onclick="openStudyTab('tab2', this)">⚖️ متطلبات الدراسة القانونية</button>
+                    <button class="study-btn" onclick="openStudyTab('tab3', this)">🏗️ متطلبات الدراسة الفنية</button>
+                    <button class="study-btn" onclick="openStudyTab('tab4', this)">📊 متطلبات الدراسة الاقتصادية</button>
+                    <button class="study-btn" onclick="openStudyTab('tab5', this)">📥 مركز التحميل</button>
+                </div>
+
+                <div class="content-box">
+                    
+                    <!-- التبويب 1: الإطار التشريعي (المُعدّل) -->
+                    <div id="tab1" class="study-content active">
+                        <h2 style="color: var(--primary-dark); margin-bottom: 15px;">الإطار التشريعي المنظم للاستثمار والمشاريع الاستثمارية</h2>
+                        
+                        <p style="margin-bottom: 20px;">يمكن للمستثمر الاطلاع والمراجعة المباشرة للنصوص التشريعية والتعليمات التنفيذية الشاملة للبيئة الاستثمارية في سوريا عبر المتصفح، أو تحميلها مباشرة:</p>
+
+                        <div class="section-h1">1- المرسوم التشريعي رقم /114/ لعام 2025</div>
+                        <p style="margin-right: 15px; margin-bottom: 10px;">يتضمن التشريع الأساسي الشامل لتشجيع وتنظيم الاستثمار في جمهورية سوريا العربية في كافة القطاعات الاقتصادية والعقارية، والتسهيلات والمزايا الممنوحة للمستثمرين وصلاحيات هيئة الاستثمار السورية.</p>
+                        <div class="actions-group" style="margin-right: 15px; margin-bottom: 20px;">
+                            <a href="downloads/Legislative_Decree_114_2025.pdf" target="_blank" class="inline-download view-btn">👁️ استعراض المرسوم في المتصفح</a>
+                            <a href="downloads/Legislative_Decree_114_2025.pdf" download class="inline-download">📥 تحميل المرسوم (PDF)</a>
+                        </div>
+
+                        <div class="section-h1">2- التعليمات التنفيذية الصادرة بموجب القرار رقم /1/ لعام 2025</div>
+                        <p style="margin-right: 15px; margin-bottom: 10px;">تحدد الشروط الإجرائية والتفاصيل التنفيذية وتفسيرات أحكام المرسوم التشريعي /114/ وكيفية تقديم طلبات التأسيس والترخيص والاعتماد لدى الهيئة.</p>
+                        <div class="actions-group" style="margin-right: 15px; margin-bottom: 10px;">
+                            <a href="downloads/Executive_Regulations_Decision_1_2025.pdf" target="_blank" class="inline-download view-btn">👁️ استعراض التعليمات التنفيذية في المتصفح</a>
+                            <a href="downloads/Executive_Regulations_Decision_1_2025.pdf" download class="inline-download">📥 تحميل التعليمات التنفيذية (PDF)</a>
+                        </div>
+                    </div>
+
+                    <!-- التبويب 2: المتطلبات القانونية -->
+                    <div id="tab2" class="study-content">
+                        <h2 style="color: var(--primary-dark); margin-bottom: 15px;">متطلبات الدراسة القانونية</h2>
+
+                        <div class="section-h1">1- وثائق إثبات الملكية وتحديد وضع الملكيات:</div>
+                        
+                        <div class="section-h2">أ- بيانات القيد العقاري الحديثة:</div>
+                        <ul class="level-1">
+                            <li>بيان قيد عقاري حديث لكل عقار داخل في بقعة التطوير، يوضح أسماء المالكين ونسب أسهمهم.</li>
+                        </ul>
+
+                        <div class="section-h2">ب- بيان الإشارات العقارية وتكييفها القانوني:</div>
+                        <ul class="level-1">
+                            <li>كشف رسمي يبين أي إشارات دعاوية أو حجوزات مسجلة على صحائف العقارات، مع إفادة رسمية تثبت أن هذه الإشارات غير مانعة للتصرف ولا تعيق إجراءات إحداث المنطقة.</li>
+                        </ul>
+
+                        <div class="section-h2">ج- معالجة الملكية على الشيوع (شرط أساسي):</div>
+                        <ul class="level-1">
+                            <li>في حال كانت الأرض على الشيوع، يُلزم مقدم الطلب بتقديم إحدى الوثيقتين:</li>
+                        </ul>
+                        <ul class="level-2">
+                            <li style="list-style-type: none;">1) وثيقة قطع علاقة شيوع نهائية وموثقة رسمياً.</li>
+                            <li style="list-style-type: none;">2) قرار دعوى إزالة شيوع مكتسب الدرجة القطعية.</li>
+                        </ul>
+
+                        <div class="section-h2">د- وثائق حصر الإرث والوكالات:</div>
+                        <ul class="level-1">
+                            <li>في حال وجود مالكين متوفين، يُرفق وثيقة حصر الإرث الشرعي | القانوني مع وكالات رسمية محدثة عن جميع الورثة.</li>
+                        </ul>
+
+                        <div class="section-h1">2- التوافق المبدئي بين المالكين الأفراد:</div>
+                        
+                        <div class="section-h2">
+                            <span>أ- عقد موافقة المالكين الموثق:</span>
+                            <a href="downloads/form_owners_consent.docx" download class="inline-download">📥 تحميل النموذج (DOCX)</a>
+                        </div>
+                        <ul class="level-1">
+                            <li>تقديم عقد | اتفاق موثق بين كافة المالكين يوضح بشكل صريح موافقتهم جميعاً ورغبتهم الجماعية بالطلب المقدم لدى هيئة الاستثمار لإحداث عقاراتهم كمنطقة تطوير واستثمار عقاري.</li>
+                        </ul>
+
+                        <div class="section-h2">ب- الوكالة التفويضية:</div>
+                        <ul class="level-1">
+                            <li>وكالة رسمية صريحة يُفوض فيها المالكون الأفراد المطور العقاري (أو ممثلهم القانوني) للقيام بجميع الإجراءات الإدارية والقانونية والتنظيمية أمام هيئة الاستثمار والجهات الحكومية والوحدات الإدارية المختصة.</li>
+                        </ul>
+
+                        <div class="section-h1">3- السلامة التنظيمية والتبعية الإدارية:</div>
+                        
+                        <div class="section-h2">
+                            <span>أ- كتاب الوحدة الإدارية للوضع التنظيمي والتبعية:</span>
+                            <a href="downloads/form_admin_unit_letter.docx" download class="inline-download">📥 تحميل النموذج (DOCX)</a>
+                        </div>
+                        <ul class="level-1">
+                            <li>كتاب رسمي صادر عن الوحدة الإدارية المختصة يوضح الصفة التنظيمية والتبعية الإدارية الدقيقة للعقارات.</li>
+                        </ul>
+
+                        <div class="section-h2">ب- بيان الحرمات والموانع القانونية:</div>
+                        <ul class="level-1">
+                            <li>إفادات رسمية تؤكد خلو كامل العقارات الخاصة من أي حرمات (عسكرية، بيئية، أثرية، بنية تحتية كالكهرباء والغاز).</li>
+                        </ul>
+
+                        <div class="section-h1">4- الملاءة المالية للمستثمر | المطور:</div>
+                        
+                        <div class="section-h2">أ- إثبات الملاءة المالية:</div>
+                        <ul class="level-1">
+                            <li>تقديم كشوفات ووثائق مالية رسمية تثبت القدرة المالية للمستثمر | المطور على تمويل وإنجاز كافة أعمال البنية التحتية بالكامل.</li>
+                        </ul>
+
+                        <div class="section-h1">5- التعهدات والالتزامات الحاكمة والضمانات:</div>
+                        
+                        <div class="section-h2">
+                            <span>أ- التعهد بالتنازل عن الأملاك العامة والخدمية:</span>
+                            <a href="downloads/form_public_property_waiver.docx" download class="inline-download">📥 تحميل النموذج (DOCX)</a>
+                        </div>
+                        <ul class="level-1">
+                            <li>تعهد قانوني موثق بالتنازل مجاناً لصالح الوحدة الإدارية عن المساحات المخصصة للطرق والحدائق والمنافع العامة.</li>
+                        </ul>
+
+                        <div class="section-h2">
+                            <span>ب- حظر البيع والتسويق المشروط:</span>
+                            <a href="downloads/form_conditional_sales_ban.docx" download class="inline-download">📥 تحميل النموذج (DOCX)</a>
+                        </div>
+                        <ul class="level-1">
+                            <li>تعهد صريح بعدم الإعلان أو التسويق أو البيع على الخارطة إلا بعد قرار الإحداث النهائي والانتهاء الكامل من البنية التحتية.</li>
+                        </ul>
+                    </div>
+
+                    <!-- التبويب 3: المتطلبات الفنية -->
+                    <div id="tab3" class="study-content">
+                        <h2 style="color: var(--primary-dark); margin-bottom: 15px;">متطلبات الدراسة الفنية الخاصة بمشاريع التطوير العقاري الخاصة</h2>
+
+                        <div class="section-h1">1- المعطيات الجغرافية والمساحية للموقع:</div>
+                        
+                        <div class="section-h2">
+                            <span>أ- حدود الموقع والموقع المرجعي:</span>
+                            <div class="actions-group">
+                                <a href="images/site_location_reference.png" target="_blank" class="inline-download view-btn">👁️ عرض الصورة</a>
+                                <a href="images/site_location_reference.png" download class="inline-download">📥 تحميل الصورة</a>
+                            </div>
+                        </div>
+                        <ul class="level-1">
+                            <li>تثبيت الحدود التقريبية لأرض المشروع على مصور Google Earth مع تحديد موقع مرجعي واضح (بُعد الأرض عن مركز المدينة، أو ارتباطها بأوتوستراد رئيسي).</li>
+                        </ul>
+
+                        <div class="section-h2">ب- المخططات المساحية ومخططات الاستقامة:</div>
+                        <ul class="level-1">
+                            <li>تقديم المخططات المساحية المعتمدة ومخططات التنظيم التفصيلي وإرفاق مخططات الاستقامة في حال وجودها.</li>
+                        </ul>
+
+                        <div class="section-h2">
+                            <span>ج- الربط الطرقي للعقار مع المحيط:</span>
+                            <div class="actions-group">
+                                <a href="images/road_network_connection.png" target="_blank" class="inline-download view-btn">👁️ عرض الصورة</a>
+                                <a href="images/road_network_connection.png" download class="inline-download">📥 تحميل الصورة</a>
+                            </div>
+                        </div>
+                        <ul class="level-1">
+                            <li>توضيح كيفية ربط أرض المشروع بالمحيط من خلال شبكة الطرق التنظيمية أو الطرق المساحية المعتمدة.</li>
+                        </ul>
+
+                        <div class="section-h2">د- طبوغرافية الأرض:</div>
+                        <ul class="level-1">
+                            <li>تقديم مخطط طبوغرافي (إن وجد) يدرس مناسيب الأرض، الميول، والمنحدرات.</li>
+                        </ul>
+
+                        <div class="section-h1">2- المحددات القانونية والتخطيطية:</div>
+
+                        <div class="section-h2">
+                            <span>أ- نظام الضابطة العمرانية:</span>
+                            <a href="downloads/Aleppo_Building_Regulations_2012.pdf" download class="inline-download">📄 تحميل ضابطة البناء بحلب (PDF)</a>
+                        </div>
+                        <ul class="level-1">
+                            <li>تحديد الصفة التنظيمية المقترحة للمنطقة (سكن استثماري، تجاري، مختلط، سياحي).</li>
+                        </ul>
+
+                        <div class="section-h2">ب- نظام الضابطة المقترح (مؤشرات البناء):</div>
+                        <ul class="level-1">
+                            <li>تحديد المعايير العمرانية: <strong>عامل الاستثمار</strong>، <strong>نسبة التغطية</strong>، <strong>الارتفاعات</strong>، و<strong>الارتدادات والوجائب</strong>.</li>
+                        </ul>
+
+                        <div class="section-h2">
+                            <span>ج- البرنامج الوظيفي ومخطط الاستعمال:</span>
+                            <div class="actions-group">
+                                <a href="downloads/form_functional_program.docx" download class="inline-download">📝 نموذج البرنامج الوظيفي (DOCX)</a>
+                                <a href="downloads/planning_principles.pdf" target="_blank" class="inline-download view-btn">📖 أسس التخطيط (PDF)</a>
+                                <a href="downloads/planning_principles.pdf" download class="inline-download">📥 تحميل الأسس</a>
+                                <a href="images/land_use_plan.png" target="_blank" class="inline-download view-btn">👁️ عرض مخطط الاستعمال</a>
+                                <a href="images/land_use_plan.png" download class="inline-download">📥 تحميل مخطط الاستعمال</a>
+                            </div>
+                        </div>
+                        <ul class="level-1">
+                            <li>توضيح توزيع المساحات بين كتلة مبنية، طرقات، خدمات أساسية، ومساحات خضراء وفقاً للمسموح به قانوناً.</li>
+                        </ul>
+
+                        <div class="section-h1">3- دراسة البنية التحتية والربط الشبكي:</div>
+
+                        <div class="section-h2">أ- الطاقة الكهربائية، المياه، والصرف الصحي، وشوارع الموقع:</div>
+                        <ul class="level-1">
+                            <li>تقدير الأحمال الكلية، مصادر التغذية، مسارات الشبكات، ودراسة حركة المرور المحيطة وتخطيط المداخل والمخارج.</li>
+                        </ul>
+
+                        <div class="section-h1">4- البرنامج التخطيطي والمخطط العام:</div>
+
+                        <div class="section-h2">
+                            <span>أ- المخطط العام والمكونات:</span>
+                            <div class="actions-group">
+                                <a href="images/master_plan.png" target="_blank" class="inline-download view-btn">👁️ عرض المخطط العام</a>
+                                <a href="images/master_plan.png" download class="inline-download">📥 تحميل المخطط العام</a>
+                            </div>
+                        </div>
+                        <ul class="level-1">
+                            <li>توزيع جزر البناء والمرافق، تحديد نماذج الوحدات السكنية، حركة المشاة والسيارات، وتثبيت الأبعاد على جميع المخططات.</li>
+                        </ul>
+
+                        <div class="section-h1">5- منهجية التنفيذ:</div>
+                        <ul class="level-1">
+                            <li>وضع مقترح مخطط زمني أولي لتقسيم المشروع إلى مراحل تنفيذية مستقلة تتكامل مع الدراسة المالية.</li>
+                        </ul>
+                    </div>
+
+                    <!-- التبويب 4: متطلبات الدراسة الاقتصادية -->
+                    <div id="tab4" class="study-content">
+                        <h2 style="color: var(--primary-dark); margin-bottom: 15px;">متطلبات الدراسة الاقتصادية لمشاريع التطوير العقاري الخاصة</h2>
+
+                        <div class="section-h1">1- بيانات الكيان الاستثماري والهيكل العقاري:</div>
+                        
+                        <div class="section-h2">أ- هيكل الملكية والشراكة:</div>
+                        <ul class="level-1">
+                            <li>تحديد أسماء المطورين | الشركاء، جنسياتهم، ونوع الكيان (أفراد | شركات تطوير عقاري).</li>
+                            <li>نسبة الملكية وتفصيل المساهمة (مساهمة نقدية مقابل مساهمة عينية بالأرض).</li>
+                        </ul>
+
+                        <div class="section-h2">ب- البرنامج الزمني والتمويلي للمشروع:</div>
+                        <ul class="level-1">
+                            <li><strong>مصدر التمويل المقترح:</strong> (تمويل ذاتي، بيع على المخطط | أوف بلان، قروض وتسهيلات بنكية، شراكة).</li>
+                            <li><strong>المدة التنفيذية والعمر الافتراضي:</strong> تحديد فترة البناء والإنشاء (بالأشهر | السنوات) والعمر الافتراضي للمشروع العقاري.</li>
+                        </ul>
+
+                        <div class="section-h1">2- الدراسة السوقية والتنافسية العقارية:</div>
+
+                        <div class="section-h2">أ- تحليل الفئة المستهدفة ومشتري | مستأجري العقار:</div>
+                        <ul class="level-1">
+                            <li>تحديد الشرائح المستهدفة (عائلات، شرائح دخل متوسطة/عالية، تجار، شركاء تجاريين، مستثمرون عقاريون).</li>
+                        </ul>
+
+                        <div class="section-h2">ب- الميزة التنافسية والنمط المعماري:</div>
+                        <ul class="level-1">
+                            <li>المزايا التنافسية مقارنة بالمشاريع العقارية المجاورة في حلب (مثل: توفر خدمات ذكية، مواقف سيارات طابقية، مساحات خضراء، طاقة بديلة، استخدام الحجر الحلبي التقليدي بلمسة معمارية حديثة).</li>
+                        </ul>
+
+                        <div class="section-h2">ج- تقديرات الطلب والقيمة الإيجارية | البيعية:</div>
+                        <ul class="level-1">
+                            <li>تقديرات أسعار البيع المتوقعة للمتر المربع (حسب الاستخدام: سكني، تجاري، إداري) أو متوسط البدلات الإيجارية السنوية المقترحة للمساحات الاستثمارية.</li>
+                        </ul>
+
+                        <div class="section-h1">3- التكاليف الاستثمارية والرأسمالية المقدرة CAPEX:</div>
+                        <p style="margin-right: 15px; margin-bottom: 10px; font-weight: bold; color: var(--primary-medium);">تحديد كتلة الاستثمار الكلي المباشر وغير المباشر لتأسيس وبناء المشروع، موزعة كالتالي:</p>
+                        
+                        <div class="section-h2">أ- تكاليف أعمال البناء والإكساء Construction Costs:</div>
+                        <ul class="level-1">
+                            <li>أعمال الحفر، التأسيس، والهيكل الإنشائي (العظم).</li>
+                            <li>التشطيبات الداخلية والخارجية والأعمال الكهروميكانيكية.</li>
+                        </ul>
+
+                        <div class="section-h2">ب- تجهيزات المبنى والمعدات:</div>
+                        <ul class="level-1">
+                            <li>المصاعد، أنظمة التكييف المركزي، أنظمة الطاقة الشمسية/الحديثة، وأنظمة المباني الذكية والأمان.</li>
+                        </ul>
+
+                        <div class="section-h2">ج- المصاريف التأسيسية والدراسات:</div>
+                        <ul class="level-1">
+                            <li>أجور المكاتب الهندسية (التصاميم والدراسات الفنية)، الدراسات القانونية، رسوم الترخيص والتسجيل العقاري.</li>
+                        </ul>
+
+                        <div class="section-h2">د- احتياطي الطوارئ وفروق الأسعار:</div>
+                        <ul class="level-1">
+                            <li>مخصص طوارئ لمواجهة التقلبات في أسعار مواد البناء والتنفيذ أثناء فترة الإنشاء.</li>
+                        </ul>
+
+                        <div class="section-h1">4- المصاريف التشغيلية السنوية OPEX:</div>
+                        <p style="margin-right: 15px; margin-bottom: 10px; font-weight: bold; color: var(--primary-medium);">تقديم تقدير للمصاريف السنوية المطلوبة لإدارة وتشغيل المجمع أو المنشأة العقارية بعد الافتتاح:</p>
+                        <ul class="level-1">
+                            <li><strong>إدارة الأملاك والصيانة:</strong> تكاليف الصيانة الدورية للمبنى، المصاعد، النظافة، والأمن والحراسة.</li>
+                            <li><strong>الخدمات العامة والطاقة:</strong> تكاليف المحروقات لتشغيل المولدات، خدمات المياه، الاتصالات، والطاقة البديلة.</li>
+                            <li><strong>الرواتب والأجور:</strong> كادر إدارة العقار، صيانة المرافق، التسويق، والاستقبال.</li>
+                            <li><strong>التسويق والترويج العقاري:</strong> حملات البيع والـتأجير، المعارض، والمصاريف الإدارية والعمولات.</li>
+                        </ul>
+
+                        <div class="section-h1">5- بدل الاستثمار وهيكل الإيرادات:</div>
+
+                        <div class="section-h2">أ- بدل الاستثمار (في حال المشاركة مع جهة مالكة | عامة):</div>
+                        <ul class="level-1">
+                            <li>القيمة المقترحة لبدل الاستثمار للجهة المالكة والصيغة المعتمدة (مبلغ مقطوع سنوياً، أو نسبة مئوية من إيرادات المبيعات/التأجير مع حد أدنى مضمون).</li>
+                        </ul>
+
+                        <div class="section-h2">ب- مصادر وتدفقات الإيرادات:</div>
+                        <ul class="level-1">
+                            <li><strong>إيرادات المبيعات العقارية:</strong> جدول المبيعات المتوقع للوحدات السكنية/التجارية على مدار سنوات المشروع.</li>
+                            <li><strong>إيرادات التأجير والخدمات:</strong> بدلات تأجير المحال والمكاتب، ورسوم إدارة الخدمات والترفيه.</li>
+                            <li><strong>توقعات الإيرادات السنوية:</strong> إعداد جدول توقعات الدخل للسنوات الخمس الأولى على الأقل.</li>
+                        </ul>
+
+                        <div class="section-h2">ج- الضرائب والرسوم المستقطعة:</div>
+                        <ul class="level-1">
+                            <li>تقدير مقتطع ضريبة الأرباح الحقيقية والرسوم المترتبة لاستخراج صافي الربح المتوقع.</li>
+                        </ul>
+
+                        <div class="section-h1">6- المؤشرات المالية وجدول التدفقات النقدية:</div>
+                        <p style="margin-right: 15px; margin-bottom: 10px; font-weight: bold; color: var(--primary-medium);">توفير البيانات المالية اللازمة لاحتساب مؤشرات الجدوى المتقدمة:</p>
+                        <ul class="level-1">
+                            <li><strong>جدول التدفقات النقدية (5 سنوات):</strong> يوضح التدفقات الخارجة (الإنشاء والتشغيل) والداخلة (المبيعات والإيجارات).</li>
+                            <li><strong>المؤشرات المالية الرئيسية:</strong>
+                                <ul class="no-bullets">
+                                    <li>1. صافي القيمة الحالية للمشروع العقاري <strong>NPV</strong></li>
+                                    <li>2. معدل العائد الداخلي على الاستثمار <strong>IRR</strong></li>
+                                    <li>3. فترة استرداد رأس المال المباشر <strong>Payback Period</strong></li>
+                                    <li>4. نقطة التعادل ونسبة الإشغال الأدنى للربحية <strong>Break-Even Point</strong></li>
+                                    <li>5. معدل العائد على الاستثمار <strong>ROI</strong></li>
+                                </ul>
+                            </li>
+                        </ul>
+
+                        <!-- صندوق تحميل النموذج -->
+                        <div class="economic-download-banner">
+                            <div class="economic-download-info">
+                                <h3>📊 نموذج دراسة الجدوى الاقتصادية الأولية</h3>
+                                <p>يمكن للمستثمر تحميل النموذج المعتمد لإدخال البيانات وحساب المؤشرات المالية والاستثمارية.</p>
+                            </div>
+                            <a href="downloads/Feasibility_Study_Model.docx" download class="btn-download" style="margin-top: 0; padding: 12px 20px; font-size: 1rem;">💾 تحميل النموذج (DOCX)</a>
+                        </div>
+
+                    </div>
+
+                    <!-- التبويب 5: مركز التحميل (المُعدّل بتحديث المرسوم وإضافة خبراء التقييم) -->
+                    <div id="tab5" class="study-content">
+                        <h2 style="color: var(--primary-dark); margin-bottom: 15px;">مركز تحميل النماذج والملفات </h2>
+                        <p style="margin-bottom: 15px;">تجدون أدناه كافة الوثائق التشريعية والنماذج الرسمية وقواعد التقييم العقاري والاشتراطات الفنية المطلوبة لاستكمال إضبارة المشروع الاستثماري:</p>
+                        
+                        <div class="download-grid">
+                            
+                            <!-- 1 -->
+                            <div class="download-card">
+                                <h4>1. المرسوم التشريعي رقم /114/ لعام 2025</h4>
+                                <p>المرسوم التشريعي الشامل والجامع لتشجيع وتنظيم الاستثمار في جمهورية سوريا العربية.</p>
+                                <div class="card-actions">
+                                    <a href="downloads/Legislative_Decree_114_2025.pdf" target="_blank" class="btn-download btn-view">👁️ استعراض</a>
+                                    <a href="downloads/Legislative_Decree_114_2025.pdf" download class="btn-download">📄 تحميل (PDF)</a>
+                                </div>
+                            </div>
+
+                            <!-- 2 -->
+                            <div class="download-card">
+                                <h4>2. التعليمات التنفيذية للقرار /1/ لعام 2025</h4>
+                                <p>التعليمات التنفيذية الشاملة والمحددة لإجراءات إحداث وترخيص المشاريع الاستثمارية.</p>
+                                <div class="card-actions">
+                                    <a href="downloads/Executive_Regulations_Decision_1_2025.pdf" target="_blank" class="btn-download btn-view">👁️ استعراض</a>
+                                    <a href="downloads/Executive_Regulations_Decision_1_2025.pdf" download class="btn-download">📄 تحميل (PDF)</a>
+                                </div>
+                            </div>
+
+                            <!-- 3 (الجديد: خبراء التقييم العقاري) -->
+                            <div class="download-card">
+                                <h4>3. خبراء التقييم العقاري</h4>
+                                <p>خبراء التقييم العقاري المرخصين لتقييم الأصول .</p>
+                                <div class="card-actions">
+                                    <a href="downloads/Real_Estate_Valuation_Experts.pdf" target="_blank" class="btn-download btn-view">👁️ استعراض</a>
+                                    <a href="downloads/Real_Estate_Valuation_Experts.pdf" download class="btn-download">📄 تحميل (PDF)</a>
+                                </div>
+                            </div>
+
+                            <!-- 4 -->
+                            <div class="download-card">
+                                <h4>4. ضابطة البناء بمدينة حلب (نسخة 2012)</h4>
+                                <p>دليل اشتراطات البناء، المعايير العمرانية، عوامل الاستثمار، والوجائب لمدينة حلب.</p>
+                                <div class="card-actions">
+                                    <a href="downloads/Aleppo_Building_Regulations_2012.pdf" download class="btn-download" style="grid-column: span 2;">📄 تحميل الضابطة (PDF)</a>
+                                </div>
+                            </div>
+
+                            <!-- 5 -->
+                            <div class="download-card">
+                                <h4>5. نموذج دراسة الجدوى الاقتصادية</h4>
+                                <p>نموذج ملف Word المعتمد لتعبئة بيانات الجدوى الاقتصادية والتكاليف والمؤشرات المالية.</p>
+                                <div class="card-actions">
+                                    <a href="downloads/Feasibility_Study_Model.docx" download class="btn-download">💾 تحميل النموذج (DOCX)</a>
+                                </div>
+                            </div>
+
+                            <!-- 6 -->
+                            <div class="download-card">
+                                <h4>6. نموذج مراسلة الوحدة الإدارية</h4>
+                                <p>كتاب موجه للوحدة الإدارية لتحديد الوضع التنظيمي، التبعية الإدارية، وخلو الأرض من الحرمات.</p>
+                                <div class="card-actions">
+                                    <a href="downloads/form_admin_unit_letter.docx" download class="btn-download">📝 تحميل الكتاب (DOCX)</a>
+                                </div>
+                            </div>
+
+                            <!-- 7 -->
+                            <div class="download-card">
+                                <h4>7. تعهد عدم البيع والتسويق المشروط</h4>
+                                <p>تعهد قانوني موثق بعدم البيع أو الإعلان عن المشروع إلا بعد إنجاز البنية التحتية بالكامل.</p>
+                                <div class="card-actions">
+                                    <a href="downloads/form_conditional_sales_ban.docx" download class="btn-download">📝 تحميل التعهد (DOCX)</a>
+                                </div>
+                            </div>
+
+                            <!-- 8 -->
+                            <div class="download-card">
+                                <h4>8. تعهد التنازل عن الأملاك العامة</h4>
+                                <p>تعهد رسمي بالتنازل المجاني لصالح الوحدة الإدارية عن الطرق والمساحات الخضراء والخدمات.</p>
+                                <div class="card-actions">
+                                    <a href="downloads/form_public_property_waiver.docx" download class="btn-download">📝 تحميل النموذج (DOCX)</a>
+                                </div>
+                            </div>
+
+                            <!-- 9 -->
+                            <div class="download-card">
+                                <h4>9. نموذج البرنامج الوظيفي</h4>
+                                <p>جدول إعداد وتفصيل المكونات السكنية والتجارية والخدمية للمشروع والمساحات المخصصة لها.</p>
+                                <div class="card-actions">
+                                    <a href="downloads/form_functional_program.docx" download class="btn-download">📝 تحميل النموذج (DOCX)</a>
+                                </div>
+                            </div>
+
+                            <!-- 10 -->
+                            <div class="download-card">
+                                <h4>10. نموذج عقد توافق المالكين</h4>
+                                <p>عقد موثق يعبر عن موافقة جميع المالكين على الشيوع لإحداث المنطقة العقارية وتفويض المطور.</p>
+                                <div class="card-actions">
+                                    <a href="downloads/form_owners_consent.docx" download class="btn-download">📝 تحميل العقد (DOCX)</a>
+                                </div>
+                            </div>
+
+                            <!-- 11 -->
+                            <div class="download-card">
+                                <h4>11. الأسس التخطيطية للمشاريع</h4>
+                                <p>دليل المعايير والأسس التخطيطية الهندسية المعتمدة لتصميم واستعمالات الأراضي.</p>
+                                <div class="card-actions">
+                                    <a href="downloads/planning_principles.pdf" target="_blank" class="btn-download btn-view">👁️ استعراض</a>
+                                    <a href="downloads/planning_principles.pdf" download class="btn-download">📖 تحميل (PDF)</a>
+                                </div>
+                            </div>
+
+                        </div>
+                    </div>
+
+                </div>
+            </div>
+
+            <!-- محتوى التبويبة الثانية: المشاريع المشتركة (تحت الإعداد) -->
+            <div id="sub-joint_re" class="sub-sector-container" style="display: none;">
+                <div class="content-box">
+                    <div class="wip-message">
+                        <div class="wip-icon">🚧</div>
+                        <h3>نعمل على إعداد قسم (مشاريع التطوير والاستثمار العقاري المشتركة) الآن</h3>
+                    </div>
+                </div>
+            </div>
+
+        </div>
+
+        <!-- الأقسام العامة باقي القطاعات -->
+        <div id="sector-wip" class="sector-container" style="display: none;">
+            <div class="content-box">
+                <div class="wip-message">
+                    <div class="wip-icon">⚙️</div>
+                    <h3 id="wip-sector-title">نعمل على إعداد قسم (...) الآن</h3>
+                </div>
+            </div>
+        </div>
+
+    </div>
+
+    <!-- التذييل footer -->
+    <footer>
+        هيئة الاستثمار السورية - فرع حلب | جميع الحقوق محفوظة &copy; 2026 
+        <br>
+        <span class="version-tag">النسخة التجريبية رقم 1.26.8.0</span>
+    </footer>
+
+    <script>
+        // التنقل بين القطاعات الرئيسية
+        function switchSector(sectorId, btnElement) {
+            var buttons = document.querySelectorAll('.sector-btn');
+            buttons.forEach(function(btn){ btn.classList.remove('active'); });
+            btnElement.classList.add('active');
+
+            var realEstateSec = document.getElementById('sector-real_estate');
+            var wipSec = document.getElementById('sector-wip');
+            var wipTitle = document.getElementById('wip-sector-title');
+
+            if(sectorId === 'real_estate') {
+                realEstateSec.style.display = 'block';
+                wipSec.style.display = 'none';
+            } else {
+                realEstateSec.style.display = 'none';
+                wipSec.style.display = 'block';
+                
+                var sectorNames = {
+                    'economic': 'المشاريع الاقتصادية',
+                    'tourism': 'المشاريع السياحية',
+                    'services': 'المشاريع الخدمية',
+                    'agriculture': 'المشاريع الزراعية',
+                    'health': 'المشاريع الصحية',
+                    'education': 'المشاريع التعليمية',
+                    'others': 'المشاريع الأخرى'
+                };
+                
+                wipTitle.innerText = "نعمل على إعداد قسم (" + sectorNames[sectorId] + ") الآن";
+            }
+        }
+
+        // التنقل بين مشاريع التطوير العقاري (الخاصة / المشتركة)
+        function switchSubSector(subId, btnElement) {
+            var buttons = document.querySelectorAll('.sub-btn');
+            buttons.forEach(function(btn){ btn.classList.remove('active'); });
+            btnElement.classList.add('active');
+
+            document.getElementById('sub-private_re').style.display = (subId === 'private_re') ? 'block' : 'none';
+            document.getElementById('sub-joint_re').style.display = (subId === 'joint_re') ? 'block' : 'none';
+        }
+
+        // التنقل بين التبويبات الخمسة للدراسات
+        function openStudyTab(tabId, btnElement) {
+            var buttons = document.querySelectorAll('.study-btn');
+            buttons.forEach(function(btn){ btn.classList.remove('active'); });
+            btnElement.classList.add('active');
+
+            var contents = document.querySelectorAll('.study-content');
+            contents.forEach(function(content){ content.classList.remove('active'); });
+            
+            document.getElementById(tabId).classList.add('active');
+        }
+    </script>
+</body>
+</html>
